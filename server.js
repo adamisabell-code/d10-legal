@@ -5,6 +5,15 @@ const path = require('path');
 const ROOT = __dirname;
 const PORT = process.env.PORT || 3000;
 
+// Only these files and folders are served. Everything else in the repo
+// (server code, package files, .git, source data) returns 404.
+const PUBLIC_FILES = new Set(['index.html','resume.pdf','epoch-refresh.js','wattkins-media.js','privacy.md','terms.md']);
+const PUBLIC_DIRS = ['assets/','tour/','toolbox/','devereuxdemo/'];
+function isPublic(rel) {
+  if (rel.split('/').some(part => !part || part.startsWith('.'))) return false;
+  return PUBLIC_FILES.has(rel) || PUBLIC_DIRS.some(dir => rel.startsWith(dir));
+}
+
 const EVIDENCE = `
 ADAM ISABELL — PORTFOLIO EVIDENCE
 
@@ -131,12 +140,14 @@ const server = http.createServer((req,res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   if (url.pathname === '/api/ask-adam' && req.method === 'POST') return askAdam(req,res);
   if (url.pathname === '/health') return send(res,200,'ok');
-  let rel = decodeURIComponent(url.pathname);
+  let rel;
+  try { rel = decodeURIComponent(url.pathname); } catch { return send(res,400,'Bad request'); }
   if (rel === '/devereuxdemo' || rel === '/devereuxdemo/') rel = '/devereuxdemo/index.html';
   if (rel === '/tour' || rel === '/tour/') rel = '/tour/index.html';
   if (rel === '/toolbox' || rel === '/toolbox/') rel = '/toolbox/index.html';
   if (rel === '/') rel = '/index.html';
   rel = rel.replace(/^\/+/, '');
+  if (!isPublic(rel)) return send(res,404,'Not found');
   const file = path.resolve(ROOT, rel);
   if (!file.startsWith(ROOT)) return send(res,403,'Forbidden');
   fs.stat(file,(err,st)=>{
@@ -172,4 +183,6 @@ const server = http.createServer((req,res) => {
   });
 });
 
-server.listen(PORT, () => console.log(`Portfolio live on ${PORT}`));
+if (require.main === module) server.listen(PORT, () => console.log(`Portfolio live on ${PORT}`));
+
+module.exports = server;
