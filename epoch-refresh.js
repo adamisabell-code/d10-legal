@@ -22,7 +22,14 @@
       inventory.parentElement.insertBefore(stock,inventory);
     }
     if(stock){const p=stock.querySelector('.case-copy > p');if(p)p.textContent='An AI company-knowledge assistant that retrieves approved answers, cites sources and surfaces questions the business cannot yet answer.';}
-    if(inventory){const p=inventory.querySelector('.case-copy > p');if(p)p.textContent='An inventory and purchasing system used daily by our team for real job materials, stock availability, ordering and field operations.';}
+    if(inventory){
+      const p=inventory.querySelector('.case-copy > p');
+      if(p)p.textContent='A custom inventory and purchasing system I designed and built with AI-assisted development for a sports construction business in Austin. Used daily by our 10-person team.';
+      const result=inventory.querySelector('.result');
+      if(result)result.innerHTML='<p><b>The challenge:</b> Manual material tracking and ordering made it difficult to know what was available, allocated to jobs or already on order.</p><p><b>The implementation:</b> I translated real warehouse and field workflows into a connected system for stock availability, job-level allocation, material consumption, reorder needs and purchase-order generation.</p><p><b>The outcome:</b> Our 10-person team uses the system daily. We have seen fewer wrong or missing materials on jobs and less time spent ordering. These improvements are qualitative; formal savings have not been measured.</p>';
+      const chips=inventory.querySelector('.chips');
+      if(chips)chips.innerHTML='<span class="chip">Real business adoption</span><span class="chip">Workflow discovery</span><span class="chip">AI-assisted development</span><span class="chip">Inventory & purchasing</span>';
+    }
 
     const currentStatuses=[
       [inventory,'Used daily','Inventory & Ordering is currently used daily by Adam and his team.'],
@@ -42,7 +49,7 @@
     if(parent&&stock&&inventory&&watt&&build&&court){
       const marker=document.createComment('selected-work');
       parent.insertBefore(marker,cases[0]);
-      const ordered=[stock,inventory,watt,court,build,...cases.filter(el=>![stock,inventory,watt,court,build].includes(el))];
+      const ordered=[inventory,court,stock,watt,build,...cases.filter(el=>![stock,inventory,watt,court,build].includes(el))];
       ordered.forEach((el,i)=>{
         parent.insertBefore(el,marker);
         const label=el.querySelector('.case-copy .index');
@@ -53,8 +60,15 @@
     document.querySelectorAll('a,button,h1,h2,h3').forEach(el=>{
       if(el.textContent.trim()==='D10')el.textContent='Wattkins';
     });
+    if(inventory && !document.querySelector('.implementation-intro')){
+      const intro=document.createElement('div');
+      intro.className='implementation-intro';
+      intro.style.cssText='margin:0 0 30px;max-width:760px;line-height:1.6';
+      intro.innerHTML='<div class="index">PRACTICAL AI · REAL BUSINESS OPERATIONS</div><h2 style="margin:12px 0">I turn everyday business problems into working tools.</h2><p>With 10+ years in operations and construction, I bring firsthand experience in scheduling, materials, customer communication and project delivery to AI implementation. I focus on understanding the workflow, building a practical solution and getting people to use it.</p><p><b>For small businesses:</b> inventory and purchasing, scheduling, customer communications and internal knowledge workflows. Start with a real operational problem, not a technology demo.</p>';
+      inventory.parentElement.insertBefore(intro,inventory);
+    }
     const meta=document.querySelector('meta[name="description"]');
-    if(meta)meta.content='Adam Isabell — operations leader building practical AI tools, knowledge assistants, workflow automation and iOS products.';
+    if(meta)meta.content='Adam Isabell — Austin operations and AI implementation specialist. Practical AI-assisted business tools, workflow automation and real team adoption.';
     document.title='Adam Isabell | Operations + AI Implementation';
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',updatePortfolio);
