@@ -102,6 +102,18 @@ test('signup saves email and several interests', async () => {
   assert.ok(row.p_ip_hash && !row.p_ip_hash.includes('127.0.0.1'));
 });
 
+test('rate-limit key uses Cloudflare\'s visitor address and ignores forgeable headers', async () => {
+  const hashOf = async (email, headers) => { await post({ email, t: old() }, { headers }); return db.get(email).p_ip_hash; };
+  const a = await hashOf('ip1@example.com', { 'cf-connecting-ip': '203.0.113.7', 'true-client-ip': '1.1.1.1' });
+  const b = await hashOf('ip2@example.com', { 'cf-connecting-ip': '203.0.113.7', 'true-client-ip': '2.2.2.2', 'x-forwarded-for': '9.9.9.9' });
+  const c = await hashOf('ip3@example.com', { 'cf-connecting-ip': '198.51.100.4' });
+  const d = await hashOf('ip4@example.com', { 'cf-connecting-ip': 'not-an-ip', 'true-client-ip': '3.3.3.3' });
+  const e = await hashOf('ip5@example.com', { 'true-client-ip': '4.4.4.4' });
+  assert.strictEqual(a, b);
+  assert.notStrictEqual(a, c);
+  assert.strictEqual(d, e); // both fall back to the connection address
+});
+
 test('email alone is enough; duplicates merge into one record', async () => {
   assert.strictEqual((await post({ email: 'solo@example.com', t: old() })).status, 200);
   const res = await post({ email: 'SOLO@example.com', interests: 'magazine', t: old() });

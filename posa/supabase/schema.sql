@@ -29,7 +29,8 @@ create table if not exists posa.subscribers (
   unsubscribed_at      timestamptz
 );
 
--- Short-lived rows used only for rate limiting (salted hash, never the raw IP). Kept 24 hours.
+-- Short-lived rows used only for rate limiting (salted hash, never the raw IP).
+-- Purged after 23 hours by every signup and by the server's hourly heartbeat, so none is kept past a day.
 create table if not exists posa.signup_attempts (
   ip_hash text not null,
   at      timestamptz not null default now()
@@ -50,7 +51,7 @@ create or replace function public.posa_subscribe(
 language plpgsql security definer set search_path = posa, pg_temp as $$
 declare n int;
 begin
-  delete from signup_attempts where at < now() - interval '24 hours';
+  delete from signup_attempts where at < now() - interval '23 hours';
   select count(*) into n from signup_attempts where ip_hash = p_ip_hash and at > now() - interval '1 hour';
   if n >= p_max_per_hour then return 'rate_limited'; end if;
   insert into signup_attempts (ip_hash) values (p_ip_hash);
@@ -88,30 +89,35 @@ language sql security definer set search_path = posa, pg_temp as $$
   select exists (select 1 from d);
 $$;
 
--- Admin: full list for CSV export / Brevo import.
-create or replace function public.posa_export()
-returns table (email text, status text, interest_portraits boolean, interest_magazine boolean,
+-- Admin: list for CSV export / Brevo import, one page at a time (the Data API caps rows per request).
+-- Pass the last id of the previous page as p_after_id; an empty page means done.
+drop function if exists public.posa_export();
+create or replace function public.posa_export(p_after_id bigint default 0, p_limit int default 500)
+returns table (id bigint, email text, status text, interest_portraits boolean, interest_magazine boolean,
                interest_studio boolean, interest_events boolean, interest_newsletter boolean,
                source text, signed_up_at timestamptz, consent_at timestamptz, unsubscribed_at timestamptz)
 language sql security definer set search_path = posa, pg_temp as $$
-  select email, status, interest_portraits, interest_magazine, interest_studio, interest_events,
+  select id, email, status, interest_portraits, interest_magazine, interest_studio, interest_events,
          interest_newsletter, source, signed_up_at, consent_at, unsubscribed_at
-  from subscribers order by signed_up_at, id;
+  from subscribers where id > p_after_id order by id limit least(greatest(p_limit, 1), 500);
 $$;
 
--- Server heartbeat: a cheap daily query so a free-plan project is not paused for inactivity.
+-- Server heartbeat (hourly): purges expired rate-limit rows even when nobody signs up, and the
+-- regular activity keeps a free-plan project from being paused.
 create or replace function public.posa_health() returns boolean
-language sql security definer set search_path = posa, pg_temp as $$
-  select count(*) >= 0 from subscribers;
-$$;
+language plpgsql security definer set search_path = posa, pg_temp as $$
+begin
+  delete from signup_attempts where at < now() - interval '23 hours';
+  return true;
+end $$;
 
 revoke all on function public.posa_health() from public, anon, authenticated;
 grant execute on function public.posa_health() to service_role;
 revoke all on function public.posa_subscribe(text, text[], text, text, text, int) from public, anon, authenticated;
 revoke all on function public.posa_unsubscribe(text) from public, anon, authenticated;
 revoke all on function public.posa_delete(text) from public, anon, authenticated;
-revoke all on function public.posa_export() from public, anon, authenticated;
+revoke all on function public.posa_export(bigint, int) from public, anon, authenticated;
 grant execute on function public.posa_subscribe(text, text[], text, text, text, int) to service_role;
 grant execute on function public.posa_unsubscribe(text) to service_role;
 grant execute on function public.posa_delete(text) to service_role;
-grant execute on function public.posa_export() to service_role;
+grant execute on function public.posa_export(bigint, int) to service_role;

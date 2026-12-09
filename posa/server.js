@@ -5,6 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const net = require('net');
 
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const ALLOWED_EXT = new Set(['.html', '.css', '.js', '.svg', '.png', '.jpg', '.ico', '.webp', '.avif', '.woff2', '.webmanifest']);
@@ -40,7 +41,7 @@ function sendText(res, status, body, extra = {}) {
   res.end(body);
 }
 
-function createPosa({ base = '/posa', env = process.env, fetchImpl = globalThis.fetch, heartbeatMs = 24 * 60 * 60 * 1000 } = {}) {
+function createPosa({ base = '/posa', env = process.env, fetchImpl = globalThis.fetch, heartbeatMs = 60 * 60 * 1000 } = {}) {
   const home = base + '/';
 
   function serveStatic(req, res, rel) {
@@ -73,10 +74,20 @@ function createPosa({ base = '/posa', env = process.env, fetchImpl = globalThis.
     });
   }
 
+  // Render sits behind Cloudflare, which overwrites CF-Connecting-IP with the real visitor address,
+  // so visitors cannot forge it. True-Client-IP, which a visitor can set, is never used. Only if that
+  // header is missing (a host without Cloudflare) does it fall back to the first X-Forwarded-For
+  // address, so visitors are not all lumped into the proxy's single address. Set
+  // POSA_CLIENT_IP_HEADER to another proxy's header, or to "none" to use the connection address.
   function clientIp(req) {
-    const h = req.headers;
-    const fwd = String(h['true-client-ip'] || h['cf-connecting-ip'] || h['x-forwarded-for'] || '').split(',')[0].trim();
-    return fwd || req.socket.remoteAddress || 'unknown';
+    const name = (env.POSA_CLIENT_IP_HEADER || 'cf-connecting-ip').toLowerCase();
+    if (name !== 'none') {
+      const v = String(req.headers[name] || '').trim();
+      if (net.isIP(v)) return v;
+      const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+      if (net.isIP(fwd)) return fwd;
+    }
+    return req.socket.remoteAddress || 'unknown';
   }
 
   function rpc(fn, args) {
@@ -88,7 +99,8 @@ function createPosa({ base = '/posa', env = process.env, fetchImpl = globalThis.
     return fetchImpl(`${url}/rest/v1/rpc/${fn}`, { method: 'POST', headers, signal: AbortSignal.timeout(8000), body: JSON.stringify(args) });
   }
 
-  // Daily heartbeat (and one at startup) keeps a free Supabase project from pausing when signups are quiet.
+  // Hourly heartbeat (and one at startup): purges expired rate-limit rows during quiet periods and
+  // keeps a free Supabase project from pausing.
   function heartbeat() {
     const p = rpc('posa_health', {});
     if (p) p.then(r => { if (!r.ok) console.error('posa heartbeat:', r.status); }).catch(e => console.error('posa heartbeat:', e.message));

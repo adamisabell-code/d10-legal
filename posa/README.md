@@ -22,6 +22,7 @@ of a separate domain later. `/posa` redirects to `/posa/` so relative paths alwa
 | `POSA_SUPABASE_URL` | `https://<project-ref>.supabase.co` (Supabase → Project Settings → API) |
 | `POSA_SUPABASE_SECRET_KEY` | the **secret** key `sb_secret_…` (or the legacy `service_role` key). Never the publishable/anon key, never in Git. |
 | `POSA_IP_SALT` | any long random string (used to hash network addresses for rate limiting) |
+| `POSA_CLIENT_IP_HEADER` | optional. Defaults to `cf-connecting-ip` (set by Cloudflare in front of Render). If POSA moves to a host not behind Cloudflare, set it to that proxy's client-IP header, or `none`. |
 
 Without these, the page still loads and the form answers "Signup is temporarily unavailable"; it never claims success.
 
@@ -36,7 +37,7 @@ policies; the public (publishable/anon) key cannot read, write or call anything.
 holding the secret key, can call the four `posa_*` functions.
 
 Note: Supabase pauses free projects after about a week with no database activity. The server sends one tiny
-query at startup and once a day to prevent that. If it ever does pause, the form shows an error (nothing is lost) until you press Restore in the dashboard.
+query at startup and every hour to prevent that (it also deletes rate-limit rows older than 23 hours). If it ever does pause, the form shows an error (nothing is lost) until you press Restore in the dashboard.
 
 ## Data stored per subscriber
 

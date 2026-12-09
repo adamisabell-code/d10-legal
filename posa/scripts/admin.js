@@ -34,12 +34,23 @@ const BREVO = [['EMAIL', 'email'], ['POSA_PORTRAITS', 'interest_portraits'], ['P
   ['POSA_STUDIO', 'interest_studio'], ['POSA_EVENTS', 'interest_events'], ['POSA_NEWSLETTER', 'interest_newsletter'],
   ['POSA_SOURCE', 'source'], ['POSA_SIGNUP_DATE', 'signed_up_at'], ['POSA_CONSENT_DATE', 'consent_at']];
 
+// Every record, oldest first, fetched page by page so large lists are never cut off.
+async function allRows() {
+  const rows = [];
+  for (let after = 0; ;) {
+    const page = await rpc('posa_export', { p_after_id: after, p_limit: 500 });
+    if (!page.length) return rows;
+    rows.push(...page);
+    after = page[page.length - 1].id;
+  }
+}
+
 async function main([cmd, arg]) {
   if (cmd === 'export') {
-    const rows = await rpc('posa_export');
+    const rows = await allRows();
     process.stdout.write(csv([COLUMNS, ...rows.map(r => COLUMNS.map(c => r[c]))]));
   } else if (cmd === 'brevo') {
-    const rows = (await rpc('posa_export')).filter(r => r.status === 'subscribed');
+    const rows = (await allRows()).filter(r => r.status === 'subscribed');
     const val = (r, c) => (typeof r[c] === 'boolean' ? (r[c] ? 'yes' : 'no') : c.endsWith('_at') ? String(r[c]).slice(0, 10) : r[c]);
     process.stdout.write(csv([BREVO.map(b => b[0]), ...rows.map(r => BREVO.map(b => val(r, b[1])))]));
   } else if ((cmd === 'unsubscribe' || cmd === 'delete') && arg) {
