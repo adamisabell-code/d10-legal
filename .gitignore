@@ -2,3 +2,7 @@
 # Design references and raw source images (not served by the site)
 /adam-headshot.png
 /portfolio-design.png.png
+
+# Local secrets
+.env
+.env.*
