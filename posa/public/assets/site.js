@@ -99,3 +99,45 @@
       });
   });
 })();
+
+// Founder story: expands in place. Without JavaScript the full story is simply shown.
+(function () {
+  "use strict";
+  var story = document.querySelector("[data-story]");
+  var toggle = document.querySelector("[data-story-toggle]");
+  var closeBtn = document.querySelector("[data-story-close]");
+  if (!story || !toggle) return;
+  var label = toggle.querySelector("[data-story-label]");
+  var arrow = toggle.querySelector("[data-story-arrow]");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function set(open, opts) {
+    opts = opts || {};
+    story.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    label.textContent = open ? "Close the full story" : "Read the full story";
+    arrow.textContent = open ? "↑" : "↓";
+    story.classList.remove("is-opening");
+    if (open && opts.focus) {
+      void story.offsetWidth;
+      story.classList.add("is-opening");
+      story.focus({ preventScroll: true });
+      story.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+    if (!open && opts.returnFocus) {
+      toggle.focus({ preventScroll: true });
+      toggle.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    }
+  }
+
+  toggle.hidden = false;
+  if (closeBtn) closeBtn.hidden = false;
+  set(location.hash === "#story");
+
+  toggle.addEventListener("click", function () {
+    var open = toggle.getAttribute("aria-expanded") !== "true";
+    set(open, { focus: open, returnFocus: !open });
+  });
+  if (closeBtn) closeBtn.addEventListener("click", function () { set(false, { returnFocus: true }); });
+  window.addEventListener("hashchange", function () { if (location.hash === "#story") set(true, { focus: true }); });
+})();
