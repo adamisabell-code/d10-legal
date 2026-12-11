@@ -133,6 +133,11 @@
   toggle.hidden = false;
   if (closeBtn) closeBtn.hidden = false;
   set(location.hash === "#story");
+  // Collapsing the story moves everything below it, so re-align any other deep link (e.g. #founders-note).
+  if (location.hash && location.hash !== "#story") {
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) requestAnimationFrame(function () { target.scrollIntoView({ behavior: "auto", block: "start" }); });
+  }
 
   toggle.addEventListener("click", function () {
     var open = toggle.getAttribute("aria-expanded") !== "true";

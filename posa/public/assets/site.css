@@ -800,3 +800,57 @@ button, input { font: inherit; color: inherit; }
   .manifesto__open { grid-column: 1 / 9; }
   .manifesto__beliefs { grid-column: 7 / 12; }
 }
+
+/* ---------- A note from the founder: an editorial letter ---------- */
+.note { outline: none; border-bottom: 1px solid rgba(128,128,128,.35); scroll-margin-top: 0; }
+.note__grid {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap);
+  padding-top: var(--section); padding-bottom: var(--section);
+}
+.note__head { grid-column: 1 / -1; margin-bottom: clamp(36px, 5vw, 56px); }
+.note__kicker { color: var(--grey); margin-bottom: 18px; }
+.note__title {
+  font-family: var(--serif); font-weight: 400; font-style: italic;
+  font-size: clamp(2.3rem, 3.4vw + 1rem, 4.6rem);
+  line-height: 1; letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 72;
+  max-width: 12ch;
+}
+.note__head::after {
+  content: ""; display: block; width: 56px; height: 2px; margin-top: 28px; background: var(--glacier);
+}
+.note__letter {
+  grid-column: 1 / -1; max-width: 36rem;
+  font-family: var(--serif); font-size: clamp(1.15rem, .3vw + 1.06rem, 1.3rem); line-height: 1.68;
+  color: var(--paper);
+}
+.note__letter p + p { margin-top: 1em; }
+.note__letter .note__lead {
+  font-size: clamp(1.5rem, 1vw + 1.2rem, 2rem); line-height: 1.3; letter-spacing: -0.01em;
+}
+.note__letter .note__beat {
+  margin-top: 1.5em; margin-bottom: .6em;
+  font-style: italic; font-size: 1.3em; line-height: 1.3; color: var(--glacier);
+}
+.note__letter .note__welcome {
+  margin-top: 1.6em;
+  font-style: italic; font-size: clamp(1.7rem, 1.4vw + 1.3rem, 2.4rem); line-height: 1.15; color: var(--glacier);
+}
+.note__sign {
+  display: flex; align-items: center; gap: 18px;
+  margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(128,128,128,.45);
+}
+.note__portrait { flex: none; width: 76px; height: 76px; overflow: hidden; background: #151515; }
+.note__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.note__signature { display: flex; flex-direction: column; gap: 4px; }
+.note__name { font-style: italic; font-size: 1.35rem; line-height: 1.2; }
+.note__signature .mono { color: var(--grey); }
+
+@media (min-width: 768px) {
+  .note__head { grid-column: 1 / 5; align-self: start; position: sticky; top: 40px; }
+  .note__letter { grid-column: 5 / -1; }
+}
+@media (min-width: 1024px) {
+  .note__head { grid-column: 2 / 6; }
+  .note__letter { grid-column: 7 / 12; }
+}
