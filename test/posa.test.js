@@ -74,7 +74,8 @@ test('every asset the POSA page and stylesheet reference loads under /posa/', as
   for (const m of html.matchAll(/\s(?:src|href)="([^"#:]+)"/g)) refs.add(m[1]);
   for (const m of html.matchAll(/srcset="([^"]+)"/g)) for (const part of m[1].split(',')) refs.add(part.trim().split(/\s+/)[0]);
   for (const r of refs) assert.ok(!r.startsWith('/'), `root-absolute path would escape /posa: ${r}`);
-  const css = await (await get('/posa/assets/site.css')).text();
+  const cssHref = html.match(/<link rel="stylesheet" href="([^"]+)"/)[1];
+  const css = await (await get('/posa/' + cssHref)).text();
   for (const m of css.matchAll(/url\("([^"]+)"\)/g)) refs.add('assets/' + m[1]);
   assert.ok(refs.size >= 30, `expected many assets, found ${refs.size}`);
   for (const r of refs) {
@@ -179,4 +180,21 @@ test('the portfolio homepage is unchanged by POSA', async () => {
   assert.strictEqual(res.status, 200);
   assert.match(await res.text(), /AI implementation for/);
   assert.strictEqual((await get('/posafoo')).status, 404);
+});
+
+test('POSA stylesheet and script names carry a hash of their content and are cached immutably', async () => {
+  const crypto = require('crypto');
+  const html = await (await get('/posa/')).text();
+  for (const re of [/href="assets\/(site\.([0-9a-f]{10})\.css)"/, /src="assets\/(site\.([0-9a-f]{10})\.js)"/]) {
+    const m = html.match(re);
+    assert.ok(m, `index.html must reference a hashed asset matching ${re} (run node posa/scripts/hash-assets.js)`);
+    const res = await get('/posa/assets/' + m[1]);
+    assert.strictEqual(res.status, 200);
+    const body = Buffer.from(await res.arrayBuffer());
+    const hash = crypto.createHash('sha256').update(body).digest('hex').slice(0, 10);
+    assert.strictEqual(hash, m[2], `${m[1]} content changed without renaming; run node posa/scripts/hash-assets.js`);
+    assert.match(res.headers.get('cache-control'), /immutable/);
+  }
+  assert.strictEqual((await get('/posa/')).headers.get('cache-control'), 'no-cache');
+  assert.strictEqual((await get('/posa/assets/site.css')).status, 404);
 });

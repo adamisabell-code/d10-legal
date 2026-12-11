@@ -81,3 +81,10 @@ at the root for that host (`createPosa({ base: '' })` when `req.headers.host` is
 Option B (separate service): copy `posa/` into its own repository with a tiny `http.createServer`
 that calls `createPosa({ base: '' })`. Update the canonical/Open Graph URLs in `public/index.html`.
 The Supabase project and data stay as they are.
+
+## Editing the stylesheet or script
+
+`public/assets/site.<hash>.css` and `site.<hash>.js` are named after a hash of their content and served with
+`Cache-Control: immutable`, so a browser or CDN can never pair a new page with an old stylesheet. After editing
+either file, run `node posa/scripts/hash-assets.js`: it renames the file and updates `index.html`. `npm test`
+fails if a file was edited without being renamed.
