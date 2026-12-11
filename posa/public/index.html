@@ -27,8 +27,8 @@
 
   <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/site.efe9af0863.css">
+  <script src="assets/site.60cf4b55f1.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -68,27 +68,33 @@
       </div>
     </section>
 
-    <!-- 02 — Purpose and mission -->
-    <section class="purpose" aria-labelledby="purpose-title">
+    <!-- 02 — Purpose -->
+    <section class="purpose" id="purpose" aria-labelledby="purpose-title">
       <div class="purpose__grid wrap">
-        <p class="purpose__label mono">Why POSA</p>
+        <p class="kicker mono"><span class="kicker__no">02</span> Purpose</p>
         <h2 class="purpose__title" id="purpose-title"><span>Photography is the medium.</span> <span><em>People</em> are the purpose.</span></h2>
         <div class="purpose__body">
           <p class="purpose__lead">In a world that’s becoming increasingly digital, we believe <em>human connection</em> matters more than ever.</p>
           <p>We believe in being in the same room. In sharing ideas, learning from one another, making things and creating experiences that can’t be replicated through a screen.</p>
           <p class="purpose__reason">Photography gives us a reason to come together.</p>
         </div>
+      </div>
+    </section>
 
-        <div class="charter">
-          <div class="charter__mission">
-            <h3 class="charter__label mono">Our mission</h3>
-            <p>To bring people together through photography, create welcoming spaces for artistic expression, and empower people of all experience levels to learn, create, connect and pursue the things they’ve always wanted to&nbsp;do.</p>
-          </div>
-          <div class="charter__vision">
-            <h3 class="charter__label mono">Our vision</h3>
-            <p>To build a home for Austin’s creative community. A place where people can make art, learn from one another, exhibit their work, celebrate creativity and form meaningful relationships.</p>
-            <p class="charter__close">A place where <em>curiosity matters more than credentials</em>, and where everyone feels welcome to begin.</p>
-          </div>
+    <!-- 03 — Mission and vision -->
+    <section class="charter" aria-labelledby="charter-title">
+      <div class="charter__grid wrap">
+        <p class="kicker mono"><span class="kicker__no">03</span> Mission &amp; vision</p>
+        <h2 class="sr-only" id="charter-title">Our mission and our vision</h2>
+        <div class="charter__col charter__mission">
+          <h3 class="charter__label mono">Our mission</h3>
+          <p class="charter__statement">To bring people together through photography, create welcoming spaces for artistic expression, and empower people of all experience levels to learn, create, connect and pursue the things they’ve always wanted to&nbsp;do.</p>
+        </div>
+        <div class="charter__col charter__vision">
+          <h3 class="charter__label mono">Our vision</h3>
+          <p class="charter__statement">To build a home for Austin’s creative community.</p>
+          <p class="charter__support">A place where people can make art, learn from one another, exhibit their work, celebrate creativity and form meaningful relationships.</p>
+          <p class="charter__support charter__close">A place where <em>curiosity matters more than credentials</em>, and where everyone feels welcome to begin.</p>
         </div>
       </div>
     </section>
@@ -97,6 +103,7 @@
     <section class="vision" aria-labelledby="vision-title">
       <div class="wrap">
         <header class="vision__intro">
+          <p class="kicker mono"><span class="kicker__no">04</span> What we’re building</p>
           <h2 class="vision__title" id="vision-title"><span>What we’re</span> <span>building.</span></h2>
           <div class="vision__lede">
             <p>These aren’t six separate businesses. They’re six ways into the same idea, and each one is taking shape with the people who show up early.</p>
@@ -198,8 +205,9 @@
         </div>
 
         <div class="founder__text">
-          <p class="founder__eyebrow mono">Behind POSA</p>
+          <p class="kicker mono"><span class="kicker__no">05</span> Behind POSA</p>
           <h2 class="founder__title" id="founder-title">It started with a list.</h2>
+          <div class="founder__summary" data-story-summary>
           <p>On New Year’s Eve 2020, my wife, Ashley, and I were both sick with COVID. Ashley suggested we each write down 100 personal goals. One of mine was to host a gallery night featuring my own original photographs.</p>
           <p>I’m incredibly introverted and I hate speaking in front of people, so the idea was equally exciting and terrifying. That’s partly why it went on the list.</p>
           <p>Over the next six years we checked plenty off. Not the gallery night. Life happened, and photography stayed something I loved but never truly pursued.</p>
@@ -207,6 +215,7 @@
           <p>So I stopped waiting. I charged my Nikon and booked an hour at a studio here in Austin. While booking it, I started wondering what it would be like to create a space of my own, somewhere people could come together through photography.</p>
           <p>I’m still learning. I still haven’t hosted that gallery night. But for the first time in six years, I’m actually doing something about it.</p>
           <p class="founder__sign">Adam Isabell, founder</p>
+          </div>
           <button class="story__toggle mono" type="button" aria-expanded="false" aria-controls="story" data-story-toggle hidden><span data-story-label>Read the full story</span> <span aria-hidden="true" data-story-arrow>↓</span></button>
         </div>
       </div>
@@ -214,9 +223,8 @@
       <article class="story" id="story" aria-labelledby="story-title" tabindex="-1" data-story>
         <div class="story__grid wrap">
           <header class="story__head">
-            <p class="mono story__kicker">Behind POSA / The full story</p>
-            <h3 class="story__title" id="story-title">It started with a list.</h3>
-            <p class="mono story__byline">Adam Isabell<br>Founder, POSA</p>
+            <h3 class="story__kicker mono" id="story-title">The full story</h3>
+            <p class="story__byline"><span class="story__byline-name">Adam Isabell</span> <span class="mono">Founder, POSA</span></p>
           </header>
           <div class="story__body">
             <p>On New Year’s Eve 2020, my wife, Ashley, and I were both sick with COVID. Instead of going out to celebrate, we spent the evening at home playing games and watching TV.</p>
@@ -252,11 +260,11 @@
       </article>
     </section>
 
-    <!-- 05 — A note from the founder -->
+    <!-- 06 — A note from the founder -->
     <section class="note" id="founders-note" aria-labelledby="note-title" tabindex="-1">
       <div class="note__grid wrap">
         <header class="note__head">
-          <p class="note__kicker mono">A letter</p>
+          <p class="kicker mono"><span class="kicker__no">06</span> A letter from the founder</p>
           <h2 class="note__title" id="note-title">A Note From the Founder</h2>
         </header>
         <div class="note__letter">
@@ -268,10 +276,12 @@
           <p>I’ll be the first to admit that I’m not an accomplished photographer. I’m still learning. I struggle with imposter syndrome, and there’s a part of me that’s terrified of putting myself out there and being called a poser. Which, considering what I’ve named this thing, would be pretty ironic.</p>
           <p>But I don’t want to spend another decade waiting until I feel qualified to do something I love.</p>
           <p>My wife and I love going out, attending events and experiencing what our community has to offer. POSA is my opportunity to grow as a person while creating the kinds of experiences we love being a part of.</p>
+          <figure class="note__pull" aria-hidden="true"><p>“I don’t want to spend another decade waiting until I feel qualified to do something I love.”</p></figure>
           <p>I believe we’re slowly losing our ability to connect with one another. To sit across from someone, have a real conversation, share ideas, disagree, laugh and get to know each other. I think that loss of connection is making the world a little colder and a little meaner.</p>
           <p>I’d like to do something about that, even if it’s on a very small scale.</p>
           <p>Photography gives us a reason to get together. What happens beyond the photograph is what excites me most.</p>
           <p>I dream of walking into a POSA studio one day and seeing walls covered with original photographs from our community, framed covers of every issue of our magazine, and a room full of people celebrating something they’ve created.</p>
+          <figure class="note__pull" aria-hidden="true"><p>“What happens beyond the photograph is what excites me most.”</p></figure>
           <p>Maybe we’ll even host an annual Create Austin Awards ceremony someday. Who knows?</p>
           <p>And if you’ve never picked up a camera before, even better. Your first shoot starts now. Get behind the camera. I’ll sit and smile.</p>
           <p class="note__beat">Don’t overthink it. Just shoot.</p>
@@ -281,25 +291,18 @@
           <p>That’s what I’m doing.</p>
           <p class="note__welcome">Welcome to POSA.</p>
           <footer class="note__sign">
-            <picture class="note__portrait">
-              <source type="image/avif" srcset="assets/img/portrait-480.avif">
-              <img src="assets/img/portrait-480.webp" width="480" height="477" alt="" loading="lazy" decoding="async">
-            </picture>
-            <p class="note__signature">
-              <span class="note__name">Adam Isabell</span>
-              <span class="mono">Founder, POSA</span>
-              <span class="mono">Austin, Texas</span>
-            </p>
+            <p class="note__name">Adam Isabell</p>
+            <p class="note__role mono"><span>Founder, POSA</span> <span>Austin, Texas</span></p>
           </footer>
         </div>
       </div>
     </section>
 
-    <!-- 05 — What we believe -->
+    <!-- 07 — What we believe -->
     <section class="values" aria-labelledby="values-title">
       <div class="wrap">
         <header class="values__head">
-          <p class="values__eyebrow mono">Seven values</p>
+          <p class="kicker mono"><span class="kicker__no">07</span> Core values</p>
           <h2 class="values__title" id="values-title">What we believe.</h2>
         </header>
         <ol class="values__list">
@@ -352,34 +355,35 @@
     <!-- 06 — Manifesto -->
     <section class="manifesto" aria-labelledby="manifesto-title">
       <div class="manifesto__grid wrap">
-        <h2 class="manifesto__label mono" id="manifesto-title">The POSA manifesto</h2>
+        <h2 class="kicker mono manifesto__kicker" id="manifesto-title"><span class="kicker__no">08</span> The POSA manifesto</h2>
         <div class="manifesto__open">
           <p class="manifesto__lead">Life is meant to be experienced.</p>
-          <p class="manifesto__sub">In person. In good company. In the pursuit of things that make us feel alive.</p>
+          <p class="manifesto__sub"><span>In person.</span> <span>In good company.</span> <span>In the pursuit of things that make us feel alive.</span></p>
         </div>
         <div class="manifesto__beliefs">
-          <p>We believe in making things instead of just consuming them.</p>
+          <p class="manifesto__believe">We believe in making things instead of just consuming them.</p>
           <p>In starting before we’re ready.</p>
           <p>In getting comfortable with being uncomfortable.</p>
           <p>In meeting strangers who become friends.</p>
           <p>In sharing what we know and learning from those around us.</p>
-          <p class="manifesto__everyone">We believe creativity belongs to everyone.</p>
         </div>
+        <p class="manifesto__everyone">We believe creativity belongs to <em>everyone.</em></p>
         <ul class="manifesto__culture">
           <li>We work hard.</li>
           <li>We don’t take life too seriously.</li>
           <li>We give back.</li>
           <li>We love one another.</li>
-          <li>We take <mark>badass</mark> pictures.</li>
+          <li>We take <em>badass</em> pictures.</li>
         </ul>
         <p class="manifesto__sign mono"><span>POSA.</span> <span>Austin, Texas.</span></p>
       </div>
     </section>
 
-    <!-- 07 — Stay connected -->
+    <!-- 09 — Stay connected -->
     <section class="join" id="join" aria-labelledby="join-title" tabindex="-1">
       <div class="join__grid wrap">
         <div class="join__head">
+          <p class="kicker mono"><span class="kicker__no">09</span> Join</p>
           <h2 class="join__title" id="join-title">Be part of the beginning.</h2>
           <p class="join__sub">Get early access to portrait sessions, magazine releases, studio updates and creative gatherings.</p>
         </div>

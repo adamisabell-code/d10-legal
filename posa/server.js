@@ -30,9 +30,11 @@ const MAX_BODY = 4096;
 const MIN_FILL_MS = 1500;
 const MAX_PER_HOUR = 6;
 
-function cacheFor(ext) {
+function cacheFor(ext, rel) {
   if (ext === '.html' || ext === '.webmanifest') return 'no-cache';
-  if (ext === '.css' || ext === '.js') return 'public, max-age=3600, must-revalidate';
+  // site.<hash>.css / site.<hash>.js change name whenever their content changes, so they can be cached for good.
+  if (/\.[0-9a-f]{10}\.(css|js)$/.test(rel)) return 'public, max-age=31536000, immutable';
+  if (ext === '.css' || ext === '.js') return 'no-cache';
   return 'public, max-age=604800';
 }
 
@@ -55,7 +57,7 @@ function createPosa({ base = '/posa', env = process.env, fetchImpl = globalThis.
     if (!file.startsWith(PUBLIC_DIR + path.sep)) return sendText(res, 404, 'Not found');
     fs.stat(file, (err, st) => {
       if (err || !st.isFile()) return sendText(res, 404, 'Not found');
-      res.writeHead(200, { ...SECURITY_HEADERS, 'content-type': TYPES[ext], 'content-length': st.size, 'cache-control': cacheFor(ext) });
+      res.writeHead(200, { ...SECURITY_HEADERS, 'content-type': TYPES[ext], 'content-length': st.size, 'cache-control': cacheFor(ext, rel) });
       if (req.method === 'HEAD') return res.end();
       fs.createReadStream(file).pipe(res);
     });

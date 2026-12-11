@@ -111,9 +111,11 @@
   var arrow = toggle.querySelector("[data-story-arrow]");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  var founder = story.closest(".founder");
   function set(open, opts) {
     opts = opts || {};
     story.hidden = !open;
+    if (founder) founder.classList.toggle("is-reading", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     label.textContent = open ? "Close the full story" : "Read the full story";
     arrow.textContent = open ? "↑" : "↓";
