@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Viewfinder by POSA · The course and camera</title>
+    <meta name="description" content="A free, interactive photography course with a camera you can actually use. Twelve short lessons, five places to shoot, real-world assignments. No account, no paywall." />
+    <meta name="theme-color" content="#0C0C0C" />
+    <link rel="canonical" href="https://adamisabell.com/posa/viewfinder/learn/" />
+    <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Viewfinder by POSA" />
+    <meta property="og:title" content="Viewfinder by POSA — learn photography by taking photographs" />
+    <meta property="og:description" content="A free interactive photography course and virtual camera. No account. No paywall. No experience required." />
+    <meta property="og:url" content="https://adamisabell.com/posa/viewfinder/learn/" />
+    <meta property="og:image" content="https://adamisabell.com/posa/viewfinder/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" crossorigin src="../assets/learn-1IsdHDBR.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/rolldown-runtime-P3Pd_6ND.js">
+    <link rel="modulepreload" crossorigin href="../assets/analytics-7qr-PYVr.js">
+    <link rel="stylesheet" crossorigin href="../assets/learn-Buzdjing.css">
+  </head>
+  <body data-mode="home">
+    <div id="app">
+      <header>
+        <button class="brand" id="homeBtn" title="Course home"><span>Viewfinder</span><span class="by">by POSA</span></button>
+        <div id="lessonHead"></div>
+        <nav id="setTabs" aria-label="What to shoot"></nav>
+        <div id="subjects" aria-label="Subject"></div>
+        <div id="prefs" aria-label="Sound, motion and screen"></div>
+      </header>
+      <main>
+        <aside id="lesson" aria-label="Lesson"></aside>
+        <section id="stage" aria-label="Camera">
+          <div id="roomBig" hidden>
+            <div class="rbBar"><b>The room</b><span class="rbHint">Drag to turn it · scroll or pinch to zoom · the settings still work</span><span class="grow"></span><button class="btn small" data-rv="corner">Corner</button><button class="btn small" data-rv="above">From above</button><button class="btn small" data-rv="side">From the side</button><button class="btn small" data-rv="behind">Behind your camera</button><button class="btn primary small" id="rbClose">Back to the camera</button></div>
+            <canvas id="roomBigCanvas"></canvas>
+          </div>
+          <div id="vf">
+            <canvas id="view" tabindex="0" role="img" aria-roledescription="live camera view" aria-label="Live view through the camera. Drag to aim, tap or click to focus. Keyboard: arrow keys aim, W A S D walk, R and F raise and lower, C focuses on the centre, Space takes the photo."></canvas>
+            <div id="grid" hidden><i></i><i></i><i></i><i></i></div>
+            <div id="marker"><span></span></div>
+            <div id="hint">Click the subject to focus · Drag to aim · Press the red button to take the photo</div>
+            <div id="liveTag">Live view</div>
+            <button id="btnRoom" class="btn small" hidden>See the room</button>
+            <div id="lockTag" hidden></div>
+            <div id="warn" hidden></div>
+            <div id="hud" aria-hidden="true"></div>
+            <div id="review" hidden>
+              <img id="reviewImg" alt="The photo you just took" />
+              <div id="reviewBar"></div>
+            </div>
+            <div id="flash"></div>
+            <div id="progress" hidden><div><b>Exposing…</b><span id="progressBar"><i></i></span></div></div>
+          </div>
+          <div id="under">
+            <div id="pad" data-ctl="move" role="group" aria-label="Move the camera">
+              <span class="padLabel">Move camera</span>
+              <button data-move="f" title="Walk forward">Forward</button>
+              <button data-move="l" title="Step left">Left</button>
+              <button data-move="b" title="Walk back">Back</button>
+              <button data-move="r" title="Step right">Right</button>
+              <button data-move="u" title="Raise the camera">Up</button>
+              <button data-move="d" title="Lower the camera">Down</button>
+            </div>
+            <div id="shutterWrap">
+              <button id="shutter" title="Take the photo" aria-label="Take the photo"><span></span></button>
+              <div class="shutterLabel">Take photo</div>
+            </div>
+            <div id="side">
+              <div id="meter" aria-live="off"></div>
+              <div id="toggles"></div>
+            </div>
+          </div>
+        </section>
+        <nav id="panelTabs" aria-label="Panels">
+          <button data-panel="lesson" aria-selected="false">Lesson</button>
+          <button data-panel="camera" aria-selected="false">Camera</button>
+          <button data-panel="photos" aria-selected="false">Photos<span class="count" id="photoCount"></span></button>
+        </nav>
+        <div id="rightCol">
+          <div id="roomView" hidden><canvas id="roomCanvas" width="640" height="400"></canvas><span>The room. Dashed lines show what your camera sees. <button id="roomGrow" class="linkbtn">Make it bigger ↗</button></span></div>
+          <aside id="controls" aria-label="Camera settings"></aside>
+        </div>
+      </main>
+      <footer aria-label="Photo tray">
+        <div class="trayLabel"><b>Photo tray</b><span id="trayHelp">Your photos appear here. Pick two to compare them side by side.</span></div>
+        <div id="tray"></div>
+      </footer>
+      <div id="compare" hidden role="dialog" aria-modal="true" aria-label="Compare two photos"></div>
+      <div id="meet" hidden></div>
+      <div id="home"></div>
+      <div id="loading" hidden></div>
+      <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </body>
+</html>
