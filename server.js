@@ -5,6 +5,8 @@ const path = require('path');
 const ROOT = __dirname;
 // POSA is a separate site that lives in posa/ and is mounted at /posa (see posa/README.md).
 const posa = require('./posa/server.js').createPosa({ base: '/posa' });
+// Viewfinder by POSA lives in posa/viewfinder/ and is mounted at /posa/viewfinder (checked before POSA).
+const viewfinder = require('./posa/viewfinder/server.js').createViewfinder({ base: '/posa/viewfinder' });
 const PORT = process.env.PORT || 3000;
 
 // Only these files and folders are served. Everything else in the repo
@@ -142,6 +144,7 @@ const server = http.createServer((req,res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   if (url.pathname === '/api/ask-adam' && req.method === 'POST') return askAdam(req,res);
   if (url.pathname === '/health') return send(res,200,'ok');
+  if (viewfinder(req, res, url.pathname)) return;
   if (posa(req, res, url.pathname)) return;
   let rel;
   try { rel = decodeURIComponent(url.pathname); } catch { return send(res,400,'Bad request'); }

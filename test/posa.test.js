@@ -198,3 +198,12 @@ test('POSA stylesheet and script names carry a hash of their content and are cac
   assert.strictEqual((await get('/posa/')).headers.get('cache-control'), 'no-cache');
   assert.strictEqual((await get('/posa/assets/site.css')).status, 404);
 });
+
+test('signups from Viewfinder are stored with their own source; other sources are ignored', async () => {
+  let res = await post({ email: 'vf@example.com', interests: 'newsletter', t: old(), source: 'viewfinder', placement: 'landing' });
+  assert.strictEqual(res.status, 200);
+  assert.strictEqual(db.get('vf@example.com').p_source, 'adamisabell.com/posa/viewfinder');
+  res = await post({ email: 'other@example.com', t: old(), source: 'evil.example' });
+  assert.strictEqual(res.status, 200);
+  assert.strictEqual(db.get('other@example.com').p_source, 'adamisabell.com/posa');
+});

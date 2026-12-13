@@ -918,3 +918,53 @@ html:not(.js) .founder__summary { display: none; }
   .manifesto__everyone { grid-column: 3 / -1; }
 }
 .founder.is-reading .founder__text { align-self: center; }
+
+/* ---------- Viewfinder by POSA ---------- */
+.play {
+  background: #141414;
+  border-top: 1px solid var(--rule-dark); border-bottom: 1px solid var(--rule-dark);
+}
+.play__grid {
+  display: grid; grid-template-columns: 1fr; gap: clamp(40px, 5vw, 72px);
+  padding-top: var(--sec); padding-bottom: var(--sec);
+  align-items: center;
+}
+.play__text > .kicker { margin-bottom: clamp(20px, 2.4vw, 32px); }
+.play__title {
+  margin: 0;
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(3rem, 7.4vw, 6.75rem); line-height: .92; letter-spacing: -.02em;
+}
+.play__by {
+  display: block; margin-top: 14px; line-height: 1;
+  font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--glacier);
+}
+.play__lead {
+  margin: clamp(20px, 2.4vw, 32px) 0 16px;
+  font-family: var(--serif); font-size: clamp(1.5rem, 1.6vw + 1rem, 2.25rem); line-height: 1.15;
+}
+.play__lead em { font-style: italic; color: var(--glacier); }
+.play__text > p:not([class]) { max-width: 34rem; color: rgba(241,239,233,.82); font-size: var(--read); }
+.play__cta {
+  display: inline-flex; align-items: center; gap: 14px;
+  min-height: 60px; margin-top: clamp(24px, 3vw, 40px); padding: 0 32px;
+  border: 1px solid var(--glacier); background: var(--glacier); color: var(--ink);
+  font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color .25s linear, color .25s linear;
+}
+.play__cta span { transition: transform .25s var(--ease); }
+.play__cta:hover { background: transparent; color: var(--glacier); }
+.play__cta:hover span { transform: translateX(4px); }
+.play__cta:focus-visible { outline: 2px solid var(--glacier); outline-offset: 4px; }
+.play__fine { margin-top: 14px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
+.play__shot { margin: 0; }
+.play__shot a { display: block; }
+.play__shot img {
+  display: block; height: auto;
+  outline: 1px solid rgba(128,128,128,.35);
+  box-shadow: 0 30px 80px -30px rgba(0,0,0,.9);
+}
+@media (min-width: 1024px) {
+  .play__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}

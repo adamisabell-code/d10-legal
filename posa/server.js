@@ -112,9 +112,9 @@ function createPosa({ base = '/posa', env = process.env, fetchImpl = globalThis.
     setInterval(heartbeat, heartbeatMs).unref();
   }
 
-  async function saveSubscriber({ email, interests, ipHash }) {
+  async function saveSubscriber({ email, interests, ipHash, source }) {
     const pending = rpc('posa_subscribe', {
-      p_email: email, p_interests: interests, p_source: env.POSA_SIGNUP_SOURCE || 'adamisabell.com/posa',
+      p_email: email, p_interests: interests, p_source: source || env.POSA_SIGNUP_SOURCE || 'adamisabell.com/posa',
       p_consent: CONSENT, p_ip_hash: ipHash, p_max_per_hour: MAX_PER_HOUR,
     });
     if (!pending) return 'unconfigured';
@@ -152,10 +152,10 @@ function createPosa({ base = '/posa', env = process.env, fetchImpl = globalThis.
       const raw = await readBody(req);
       if (type.includes('application/json')) {
         const j = JSON.parse(raw || '{}');
-        fields = { email: j.email, website: j.website, t: j.t, interests: Array.isArray(j.interests) ? j.interests : [] };
+        fields = { email: j.email, website: j.website, t: j.t, interests: Array.isArray(j.interests) ? j.interests : [], source: j.source };
       } else if (type.includes('application/x-www-form-urlencoded')) {
         const f = new URLSearchParams(raw);
-        fields = { email: f.get('email'), website: f.get('website'), t: f.get('t'), interests: f.getAll('interests') };
+        fields = { email: f.get('email'), website: f.get('website'), t: f.get('t'), interests: f.getAll('interests'), source: f.get('source') };
       } else {
         return fail(415, 'Unsupported request.');
       }
@@ -179,7 +179,9 @@ function createPosa({ base = '/posa', env = process.env, fetchImpl = globalThis.
 
     let result;
     try {
-      result = await saveSubscriber({ email, interests, ipHash });
+      // Signups from Viewfinder are recorded with their own source; any other value is ignored.
+      const source = fields.source === 'viewfinder' ? 'adamisabell.com/posa/viewfinder' : undefined;
+      result = await saveSubscriber({ email, interests, ipHash, source });
     } catch (err) {
       console.error('posa subscribe failed:', err && err.message);
       return fail(502, 'Something went wrong on our side. Please try again in a moment.');
